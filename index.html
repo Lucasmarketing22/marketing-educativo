@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketing Educativo - Elite Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050505;
+            --card: #111111;
+            --accent: #00ff88;
+            --gold: #ffcc00;
+            --text: #ffffff;
+            --text-dim: #888;
+            --whatsapp: #25d366;
+            --glass: rgba(255, 255, 255, 0.03);
+        }
+
+        * { box-sizing: border-box; }
+        body { 
+            background-color: var(--bg); 
+            color: var(--text); 
+            font-family: 'Inter', sans-serif; 
+            margin: 0; 
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* --- HEADER --- */
+        header {
+            height: 50vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at top right, #1a3a2a 0%, var(--bg) 70%),
+                        radial-gradient(circle at bottom left, #1a1a1a 0%, var(--bg) 50%);
+            padding: 20px;
+        }
+
+        header h1 { font-size: clamp(2.2rem, 10vw, 5rem); margin: 0; font-weight: 900; letter-spacing: -2px; line-height: 0.9; }
+        header p { color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: 4px; margin-top: 15px; font-size: 0.7rem; opacity: 0.8; }
+        
+        /* --- NAVIGATION --- */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(5,5,5,0.95);
+            backdrop-filter: blur(15px);
+            padding: 8px;
+            display: flex;
+            justify-content: flex-start;
+            gap: 8px;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        nav::-webkit-scrollbar { display: none; }
+
+        nav a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.6rem;
+            font-weight: 800;
+            padding: 10px 14px;
+            border-radius: 8px;
+            transition: 0.3s;
+            white-space: nowrap;
+            letter-spacing: 0.5px;
+            background: var(--glass);
+        }
+
+        nav a:hover { color: var(--accent); background: rgba(0,255,136,0.1); }
+
+        .container { max-width: 1400px; margin: 0 auto; padding: 30px 12px; }
+
+        /* --- GOLDEN TICKET SECTION --- */
+        .golden-section {
+            background: linear-gradient(145deg, #111 0%, #000 100%);
+            border: 2px solid var(--gold);
+            border-radius: 20px;
+            padding: 30px 15px;
+            margin-bottom: 50px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 40px rgba(255, 204, 0, 0.1);
+        }
+
+        .golden-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin: 20px 0;
+        }
+
+        .golden-benefit {
+            background: rgba(255,204,0,0.05);
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,204,0,0.1);
+        }
+
+        .golden-benefit h4 { color: var(--gold); margin: 0 0 3px; font-size: 0.75rem; text-transform: uppercase; }
+        .golden-benefit p { font-size: 0.65rem; color: #ccc; margin: 0; line-height: 1.2; }
+
+        /* --- CATEGORY HEADERS --- */
+        .section-header {
+            display: flex;
+            flex-direction: column;
+            margin: 40px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #1a1a1a;
+            gap: 10px;
+        }
+
+        .cat-title { font-size: 1.5rem; margin: 0; font-weight: 800; }
+        .cat-title span { color: var(--accent); }
+
+        .btn-cta {
+            background: var(--accent);
+            color: #000;
+            text-decoration: none;
+            font-weight: 900;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        /* --- GRID & CARDS (IMÁGENES MÁS PROTAGONISTAS) --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #1a1a1a;
+            display: flex;
+            flex-direction: column;
+            transition: 0.3s;
+        }
+
+        .image-container { 
+            width: 100%; 
+            aspect-ratio: 1/1; 
+            overflow: hidden; 
+            background: #000;
+        }
+        .card img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .card-content {
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .btn-card {
+            display: block;
+            width: 100%;
+            padding: 12px 5px;
+            background: var(--accent);
+            color: #000;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 900;
+            font-size: 0.65rem;
+            border-radius: 6px;
+            text-transform: uppercase;
+        }
+
+        /* --- TRUST SECTION --- */
+        .trust-section { background: var(--glass); border-radius: 15px; padding: 30px 15px; margin-top: 50px; text-align: center; }
+
+        .ws-float { 
+            position: fixed; bottom: 15px; right: 15px; background: var(--whatsapp); 
+            width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; 
+            z-index: 3000; box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+        }
+        .ws-float svg { width: 28px; height: 28px; fill: white; }
+
+        #notif {
+            position: fixed; top: 15px; left: 10px; right: 10px; background: #fff; color: #000;
+            padding: 10px; border-radius: 10px; font-size: 0.65rem;
+            transform: translateY(-200%); transition: 0.5s; z-index: 2000;
+            text-align: center; box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+        }
+        #notif.show { transform: translateY(0); }
+
+        @media (min-width: 768px) {
+            .grid { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+            .cat-title { font-size: 2.2rem; }
+            .section-header { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+            .btn-cta { width: auto; }
+            .golden-grid { grid-template-columns: repeat(4, 1fr); }
+            .card-content { padding: 15px; }
+            .btn-card { font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="notif">
+    <span>Acceso <strong>VIP concedido</strong> a usuario de <strong id="city"></strong></span>
+</div>
+
+<header>
+    <p>Premium Digital Content</p>
+    <h1>Marketing<br>Educativo</h1>
+</header>
+
+<nav>
+    <a href="#vip">GOLDEN VIP</a>
+    <a href="#fitness">FITNESS</a>
+    <a href="#cocina">NUTRICIÓN</a>
+    <a href="#bienestar">BIENESTAR</a>
+</nav>
+
+<div class="container">
+    
+    <!-- GOLDEN TICKET -->
+    <div id="vip" class="golden-section">
+        <h2 style="font-size: 1.8rem; color: var(--gold); margin: 0 0 5px; font-weight: 900;">GOLDEN TICKET VIP 🎟️</h2>
+        <p style="font-size: 0.8rem; color: #eee;">Todo el ecosistema en un solo pase.</p>
+        
+        <div class="golden-grid">
+            <div class="golden-benefit">
+                <h4>Librería</h4>
+                <p>175+ packs.</p>
+            </div>
+            <div class="golden-benefit">
+                <h4>Comunidad</h4>
+                <p>Skool VIP.</p>
+            </div>
+            <div class="golden-benefit">
+                <h4>Updates</h4>
+                <p>Nuevos gratis.</p>
+            </div>
+            <div class="golden-benefit">
+                <h4>Resell</h4>
+                <p>Tus marcas.</p>
+            </div>
+        </div>
+
+        <a href="https://www.skool.com/systemsfactory/about?ref=e156238d3a1e4ff69d28adabb7dd919c" class="btn-cta" style="background: var(--gold); padding: 15px 25px; border-radius: 50px; font-size: 0.8rem;" target="_blank">Acceder a la Comunidad</a>
+    </div>
+
+    <!-- SECCIÓN FITNESS -->
+    <div class="section-header" id="fitness">
+        <h2 class="cat-title">Fitness <span>Elite</span></h2>
+        <a href="https://wa.me/541166207066?text=Info%20Fitness" class="btn-cta">Consultar Catálogo</a>
+    </div>
+    <div class="grid" id="grid-fitness"></div>
+
+    <!-- SECCIÓN COCINA -->
+    <div class="section-header" id="cocina">
+        <h2 class="cat-title">Nutrición <span>Expert</span></h2>
+        <a href="https://wa.me/541166207066?text=Info%20Nutricion" class="btn-cta">Consultar Catálogo</a>
+    </div>
+    <div class="grid" id="grid-cocina"></div>
+
+    <!-- SECCIÓN BIENESTAR -->
+    <div class="section-header" id="bienestar">
+        <h2 class="cat-title">Mind <span>& Wellness</span></h2>
+        <a href="https://wa.me/541166207066?text=Info%20Bienestar" class="btn-cta">Consultar Catálogo</a>
+    </div>
+    <div class="grid" id="grid-bienestar"></div>
+
+    <div class="trust-section">
+        <h4 style="color: var(--accent); margin-top: 0;">Soporte Humano Instantáneo</h4>
+        <p style="font-size: 0.75rem; color: #aaa; margin: 0;">Cualquier duda, escríbenos directamente por WhatsApp.</p>
+    </div>
+</div>
+
+<a href="https://wa.me/541166207066" class="ws-float" target="_blank">
+    <svg viewBox="0 0 32 32"><path d="M16 0C7.16 0 0 7.16 0 16c0 2.82.74 5.47 2.03 7.77L0 32l8.47-2.18C10.73 31.18 13.27 32 16 32c8.84 0 16-7.16 16-16S24.84 0 16 0zm7.9 22.8c-.33.93-1.63 1.73-2.6 1.83-.67.07-1.54.1-4.5-1.1-2.93-1.2-4.83-4.17-4.97-4.37-.13-.17-1.1-1.47-1.1-2.8 0-1.33.7-1.97.97-2.23.23-.27.53-.33.7-.33.17 0 .33 0 .47.03.17.03.4.03.6.5.23.57.8 1.93.87 2.07.07.13.1.3.03.47-.07.17-.13.27-.27.43-.13.17-.3.37-.43.5-.13.13-.27.27-.1.53.17.27.73 1.2 1.57 1.93.84.73 1.53.97 1.8.1.27-.13.57-.47.73-.7.17-.23.33-.2.53-.13.2.07 1.27.6 1.47.73.2.1.33.17.37.23.07.1.07.57-.27 1.5z"/></svg>
+</a>
+
+<script>
+    const waBase = "https://wa.me/541166207066?text=Hola!%20Quisiera%20el%20acceso%20para%20un%20pack%20de:%20";
+
+    const fitnessItems = [
+        { url: "https://i.postimg.cc/15HGPk5y/Chat_GPT_Image_6_feb_2026_08_05_45_p_m.png", name: "Fitness" },
+        { url: "https://i.postimg.cc/wjPM0T2S/Imagen_publicitaria_del_producto_llamado_potencia_muscular_El_nombre_NOMBRE_DEL_PRODUCTO_d.jpg", name: "Potencia Muscular" },
+        { url: "https://i.postimg.cc/q7RcCRR5/3cf35248_b59b_4f88_898d_60643004de8b.jpg", name: "Cross Training" },
+        { url: "https://i.postimg.cc/nLzKQzzR/b3dca754_9a20_4156_99e8_37994df5ce37.jpg", name: "Body Transformation" },
+        { url: "https://i.postimg.cc/vBMZXh2g/IMG_7828.jpg", name: "Gym Workout" },
+        { url: "https://i.postimg.cc/hGh2m2XW/IMG_8558.webp", name: "Six Pack" },
+        { url: "https://i.postimg.cc/zvY79505/IMG_8629.webp", name: "Foundations" }
+    ];
+
+    const cocinaItems = [
+        { url: "https://i.postimg.cc/dtkhbyfz/418d06a1_60f7_4ec9_9b3c_4c7e0e4e3184.png", name: "Nutrición" },
+        { url: "https://i.postimg.cc/Gp52g3Qc/3d4fe202_13f9_4198_a746_a1f2522478ba.png", name: "Recetas" },
+        { url: "https://i.postimg.cc/YS90xLQs/d7b7f8b1_b3a8_45b7_a445_f4760faadc5a.png", name: "Keto" }
+    ];
+
+    const bienestarItems = [
+        { url: "https://i.postimg.cc/X7Rr4vSW/5b35e8ff_c88a_4115_be7c_b30525977c2e.png", name: "Hidroponía" },
+        { url: "https://i.postimg.cc/kgFB3bsF/258c88d071b343efaec15d1af6083e595edbd6a821de422bae7a5c549f2539ab_(1).jpg", name: "Huerto" },
+        { url: "https://i.postimg.cc/Y0BRJkbv/IMG_8623.webp", name: "Mindset" },
+        { url: "https://i.postimg.cc/KjhfdFJK/IMG_8624.webp", name: "Wellness" }
+    ];
+
+    function fillGrid(gridId, list) {
+        const grid = document.getElementById(gridId);
+        list.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+                <div class="image-container">
+                    <img src="${item.url}" alt="Pack" loading="lazy">
+                </div>
+                <div class="card-content">
+                    <a href="${waBase}${encodeURIComponent(item.name)}" class="btn-card" target="_blank">ACCESO AQUÍ</a>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    fillGrid('grid-fitness', fitnessItems);
+    fillGrid('grid-cocina', cocinaItems);
+    fillGrid('grid-bienestar', bienestarItems);
+
+    const cities = ["Buenos Aires", "Madrid", "Santiago", "CDMX", "Lima", "Bogotá"];
+    function triggerNotif() {
+        const cityElem = document.getElementById('city');
+        if(cityElem) cityElem.innerText = cities[Math.floor(Math.random() * cities.length)];
+        const n = document.getElementById('notif');
+        n.classList.add('show');
+        setTimeout(() => n.classList.remove('show'), 3500);
+    }
+    setInterval(triggerNotif, 20000);
+    setTimeout(triggerNotif, 2000);
+</script>
+
+</body>
+</html>
